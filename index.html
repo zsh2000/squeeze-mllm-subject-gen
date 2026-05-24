@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <title>Good Token Hunting: A Hitchhiker's Guide to Token Selection for Visual Geometry Transformers</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h3 class="title is-3 publication-title">Squeezing Capacity from Multimodal Large Language Models for Subject-driven Generation</h3>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://zsh2000.github.io/">Shuhong Zheng</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://misraa.fyi/about/">Aashish Kumar Misraa</a><sup>2</sup>,</span>
+            <span class="author-block">
+              <a href="https://thekevinli.github.io/">Yu-Teng Li</a><sup>2</sup>,</span>
+            <br>
+            <span class="author-block">
+              <a href="https://yujheli.github.io/">Yu-Jhe Li</a><sup>3&dagger;</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.gilitschenski.org/igor/">Igor Gilitschenski</a><sup>1&dagger;</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University of Toronto & Vector Institute,</span>
+            <span class="author-block"><sup>2</sup>Adobe Inc.,</span>
+            <span class="author-block"><sup>3</sup>Google</span>
+            <br>
+            &dagger;Joint Advising
+          </div>
+
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://github.com/good-token-hunting/gotohunt"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/good-token-hunting/gotohunt"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Subject-driven image generation aims to synthesize new images that preserve the identity of the given subject while following textual instructions. Existing approaches often encode text and reference images separately. This limits cross-modal reasoning abilities and causes copy-paste artifacts. Recent frameworks that connect multimodal models and diffusion models improve instruction following, but largely overlook identity preservation.
+          </p>
+          <p>
+            To address these limitations, we condition diffusion models on Multimodal Large Language Models (MLLMs) that jointly encode text and reference images, and augment it with VAE-based identity conditioning. A novel Dual Layer Aggregation (DLA) module is designed to aggregate multi-level MLLM features for optimal conditioning, and a multi-stage denoising strategy is applied to progressively balance the semantic information from MLLM and fine-detail identity from VAE during inference.
+          </p>
+          <p>
+            Extensive experiments demonstrate that our approach harmonizes multimodal understanding with identity preservation, mitigates copy-paste issues, and achieves superior performance regarding human preference on subject-driven image generation.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-five-fifths">
+        <h2 class="title is-3">Benefits of using MLLMs for Subject-driven Generation</h2>
+        <div class="content has-text-justified">
+          <div align="center"><img src="./static/images/teaser-2.png" alt="teaser pipeline" width=65% /></div>
+          <p style="text-align: left">
+            <br>
+            Benefits of leveraging MLLMs for
+subject-driven generation. MLLMs mitigate the
+copy-paste issue within VAE-based methods, and
+enables the multimodal understanding of the
+subject-driven generation pipeline by jointly modeling input image and text, while VAE-based methods encode them separately.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Teaser. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="column is-full-width">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h2 class="title is-3">Method</h2>
+          <div align="center"><img src="./static/images/pipeline.png" alt="pipeline diagram" width=100% /></div>
+          <div class="content has-text-justified">
+          Overview of our framework. (a) The full model architecture, consisting of an MLLM for
+multimodal understanding, a VAE encoder for mapping images into latent space, a DiT backbone for
+diffusion denoising, and a Dual Layer Aggregator (DLA) that aligns MLLM embeddings for DiT.
+(b) Details of the token attention pooling module inside the DLA module, including its layerwise
+attention and pooling operations, to form MLLM aggregated embeddings from all MLLM layers.
+<br>
+<br>
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="column is-full-width">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h2 class="title is-3">Comparison with Existing Methods</h2>
+          <div align="center"><img src="./static/images/main_results.png" alt="main results diagram" width=90% /></div>
+          <div class="content has-text-justified">
+          Comparisons of our method with state-of-the-art subject-driven generation approaches. <span style="color: red;">Red
+dashed lines</span> indicate instances where other methods suffer from the copy-paste issue. In contrast,
+our method produces images that maintain strong subject identity, exhibit creative pose variations,
+and respect underlying physical constraints.
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="column is-full-width">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h2 class="title is-3">Copy-paste Alleviation</h2>
+        <br>
+        <div class="content has-text-justified">
+          We propose a quantitative approach to evaluate the copy-paste issue by adopting Orient
+Anything to estimate the azimuth and polar angles of subjects in both the reference and
+generated images, and compute their average orientation discrepancy. We further propose a Recall@k&deg; metric, defined as the percentage of generated samples whose orientation errors in both azimuth and polar angles are below k&deg;, and
+report the Average Recall Rate, computed by averaging Recall@k&deg; over
+k&deg; &isin; {5&deg;, 10&deg;, 15&deg;, 20&deg;}.
+        </div>
+        <div class="table-container">
+          <table class="table is-striped is-hoverable is-fullwidth" style="margin-left:auto;margin-right:auto;">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th class="has-text-centered">Azimuth (&uarr;)</th>
+                <th class="has-text-centered">Polar (&uarr;)</th>
+                <th class="has-text-centered">Average &ldquo;Recall&rdquo; Rate (&darr;)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>OmniGen2</td>
+                <td class="has-text-centered">22.6</td>
+                <td class="has-text-centered">7.0</td>
+                <td class="has-text-centered">0.486</td>
+              </tr>
+              <tr>
+                <td>DreamO</td>
+                <td class="has-text-centered">22.1</td>
+                <td class="has-text-centered">9.6</td>
+                <td class="has-text-centered">0.372</td>
+              </tr>
+              <tr>
+                <td>USO</td>
+                <td class="has-text-centered">20.8</td>
+                <td class="has-text-centered">9.6</td>
+                <td class="has-text-centered">0.401</td>
+              </tr>
+              <tr>
+                <td>Qwen-Image</td>
+                <td class="has-text-centered">17.6</td>
+                <td class="has-text-centered">7.8</td>
+                <td class="has-text-centered">0.460</td>
+              </tr>
+              <tr>
+                <td><strong>Ours</strong></td>
+                <td class="has-text-centered"><strong>25.7</strong></td>
+                <td class="has-text-centered"><strong>10.4</strong></td>
+                <td class="has-text-centered"><strong>0.349</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="content has-text-justified">
+          Quantitative comparisons of subject variation between the reference and generated images, measuring the copy-paste issue. We evaluate differences in azimuth and polar angles to assess the subject pose diversity produced by the model, showing its ability to generate more varied poses and reduce copy-paste artifacts.
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="column is-full-width">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h2 class="title is-3">Reasoning Capability</h2>
+        <br>
+          <div align="center"><img src="./static/images/reasoning.png" alt="reasoning diagram" width=65% /></div>
+          <div class="content has-text-justified">
+          Comparisons on reasoning capability show that VAE-based methods often fail on
+complex user prompts, producing copy-pasted
+subjects or incorrect concept binding. MLLM-DiT pipelines like Qwen-Image also struggle in
+understanding these challenging user prompts,
+demonstrating the prior solution for connecting
+MLLM and DiT is suboptimal. In contrast, our
+method, conditioned solely on MLLM signals,
+accurately interprets the prompts and associates
+concepts with the appropriate visual elements.
+<br>
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="column is-full-width">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h2 class="title is-3">Analysis on the Roles of Different Layers</h2>
+<br>
+          <div align="center"><img src="./static/images/analysis_1.png" alt="analysis diagram" width=80% /></div>
+          <br>
+          <div class="content has-text-justified">
+          Qualitative results of zero-out layers for text and image modalities in our DLA module. First, when early layers of the image modality are dropped (e.g., zeroing out layers 0-19), the model struggles to preserve identity, whereas using only early layers achieves comparable ID consistency. Second, for
+          the text modality, the later layers appear more critical as using only layers 0-9 significantly weakens
+          the model's ability to understand and follow the prompt.
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="column is-full-width">
+
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <h2 class="title is-3">Stress Testing</h2>
+<br>
+          <div align="center"><img src="./static/images/stress_testing.png" alt="Stress testing performance" width=80% /></div>
+          <div class="content has-text-justified">
+            <br>
+          Stress testing performance of our method on challenging scenarios, including attribute
+binding in long context prompts, and test cases that contain multiple instances of the subject. The
+results demonstrate the robustness of the strong reasoning capability within our MLLM-DiT system.
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Acknowledgements</h2>
+        <div class="content has-text-justified">
+          <p>
+           Thank the authors of <a href="https://github.com/bytedance/UNO">UNO</a> for the open-source code and dataset, along with many other inspiring works in the community!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            The website template is borrowed from the <a
+              href="https://github.com/nerfies/nerfies.github.io">source code</a> of the Nerfies website. Thanks the authors for sharing this great template!
+          </p>
+        </div>
+      </div>
+    </div>
+</footer>
+
+</body>
+</html>
