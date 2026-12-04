@@ -1,0 +1,30 @@
+name: Publish stage-1 inference adapter
+on:
+  push:
+    branches: [publish-stage1-adapter-v1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Verify and publish the adapter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 'https://huggingface.co/zsh12787/ckpts_23/resolve/e8debac33ccc8e62f99f340161319d1cfe750b5b/1028_constant_lr_multi_subject_double_lap_wo_residual_mllm_only_masked_loss/checkpoint-35400/dit_lora.safetensors' -o stage1.safetensors
+          echo '4940ca0c7850851330d75e29a1edf1b37552faa99d990b1f09113534c585d7a2  stage1.safetensors' | sha256sum -c -
+          zstd -q -T2 -3 stage1.safetensors -o stage1.safetensors.zst
+          zstd -t stage1.safetensors.zst
+          test "$(stat -c %s stage1.safetensors.zst)" -lt 2147483648
+          cat > notes.md <<'NOTES'
+          Stage-1 InternVL3-8B double-LAP adapter for MLLM-only subject-driven generation. The archived January 27 reasoning-benchmark run loaded these weights.
+
+          Extract with `zstd -d stage1.safetensors.zst` and pass the extracted file to `generate.py --mllm-only --checkpoint stage1.safetensors`.
+
+          SHA-256 of the extracted file is `4940ca0c7850851330d75e29a1edf1b37552faa99d990b1f09113534c585d7a2`.
+          NOTES
+          gh release create stage1-v1.0 stage1.safetensors.zst --repo "$GH_REPO" --target a1a41199dc41bd4a40fb9ecfca5f84a55d448906 --title "Stage-1 InternVL3-8B adapter for MLLM-only inference" --notes-file notes.md
